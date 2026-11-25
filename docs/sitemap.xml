@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://pascalchirac.github.io/PORTFOLIO/</loc>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -11,4 +12,9 @@
   <url>
     <loc>https://pascalchirac.github.io/PORTFOLIO/lab-sql-spring-docker.html</loc>
   </url>
+  <url>
+    <loc>https://pascalchirac.github.io/PORTFOLIO/togo-cyber-arena-2026.html</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
 </urlset>
+
