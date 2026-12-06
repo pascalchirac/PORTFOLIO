@@ -56,6 +56,17 @@
 
     .projects .labStudy{grid-column:1/-1;display:block;scroll-margin-top:100px;padding:34px!important}.labStudy h3{margin:20px 0 17px}.labStudy .labStudyIntro{max-width:900px;margin:0 0 14px;font-size:15px;line-height:1.75}.labStudy .labStudyNote{max-width:900px;font-size:12px;line-height:1.65;color:var(--muted)}.labStudy .labGallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0}.labGallery figure{margin:0;min-width:0}.labGallery a{display:block;background:var(--paper);border:1px solid #afb5a7}.labGallery a:hover,.labGallery a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}.labGallery img{display:block;width:100%;height:auto;aspect-ratio:1122/1402;object-fit:contain}.labGallery figcaption{padding:15px 0;font-size:13px;line-height:1.65;color:var(--muted)}.labGallery figcaption strong{display:block;margin-bottom:6px;color:var(--ink);font:600 16px 'Manrope'}.labStudy .labStudyLinks{display:flex;flex-wrap:wrap;align-items:center;gap:20px}.labStudy .labRead{display:inline-block;padding:13px 18px;background:var(--lime);border:1px solid var(--ink);font-size:13px;font-weight:600}.labStudy .labStudyLinks .projectLink{margin:0}@media(max-width:900px){.labStudy .labGallery{grid-template-columns:1fr}.labGallery figure{display:grid;grid-template-columns:minmax(125px,.6fr) minmax(0,1fr);gap:20px;align-items:center}.labGallery figcaption{padding:0}.projects .labStudy{padding:25px!important}}@media(max-width:560px){.labGallery figure{grid-template-columns:1fr;gap:0}.labGallery figcaption{padding:13px 0}.labStudy .labGallery{gap:14px}.labStudy .labRead{width:100%;text-align:center}}
     .tcaSpotlight{display:grid;grid-template-columns:230px minmax(0,1fr);gap:30px;align-items:center;margin:30px 0 42px;padding:24px;border:1px solid var(--ink);background:#e7e5dd;scroll-margin-top:100px}.tcaSpotlight figure{margin:0}.tcaSpotlight img{display:block;width:100%;height:285px;object-fit:cover;object-position:center 43%;border:1px solid var(--line)}.tcaSpotlight .eyebrow{margin-bottom:14px;font-size:10px}.tcaSpotlight h3{margin:0 0 16px;font:600 clamp(24px,3vw,34px)/1.15 'Manrope';letter-spacing:-.035em}.tcaSpotlight p:not(.eyebrow){max-width:650px;color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 12px}.tcaSpotlight a{display:inline-block;margin-top:8px;padding:12px 16px;border:1px solid var(--ink);background:var(--lime);font-size:12px;font-weight:600}.tcaSpotlight a:hover,.tcaSpotlight a:focus-visible{background:var(--ink);color:var(--lime)}@media(max-width:700px){.tcaSpotlight{grid-template-columns:1fr;padding:20px;gap:22px}.tcaSpotlight figure{max-width:320px}.tcaSpotlight img{height:330px}.tcaSpotlight a{line-height:1.5}}
+  
+    .owaspLab .owaspGallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .owaspLab .owaspGallery figure{display:block}
+    .owaspLab .owaspGallery img{aspect-ratio:16/10;object-fit:contain;background:#111612}
+    .owaspCompare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;background:#111612}
+    .owaspCompare a{display:block;border:0}
+    .owaspCompare img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#111612}
+    .owaspCompare span{display:block;padding:7px 9px;color:#c8ff3d;font-size:10px;font-weight:700;text-align:center;background:#111612}
+    @media(max-width:900px){.projects .owaspLab{padding:25px!important}.owaspLab .owaspGallery{grid-template-columns:repeat(2,minmax(0,1fr))}.owaspLab .owaspGallery figure{display:block}}
+    @media(max-width:560px){.owaspLab .owaspGallery{grid-template-columns:1fr}.owaspCompare{gap:3px}}
+
   </style>
 </head>
 <body>
@@ -113,7 +124,22 @@
         </div>
         <div class="labStudyLinks"><a class="labRead" href="lab-sql-spring-docker.html">Lire le lab expliqué pas à pas →</a><a class="projectLink" href="#odc-2026">Voir les attestations de formation ↓</a></div>
       </article>
-    </div></section>
+    
+      <article class="labStudy owaspLab" id="lab-owasp-juice-shop" aria-labelledby="lab-owasp-card-title">
+        <span>08 · LAB PERSONNEL · SÉCURITÉ WEB</span>
+        <h3 id="lab-owasp-card-title">OWASP Juice Shop : tester, prouver, remédier.</h3>
+        <p class="labStudyIntro">Un laboratoire local pour comprendre les échanges entre navigateur et application, vérifier la validation d’une API et transformer une observation technique en mesure corrective. Les captures anonymisées illustrent des scénarios réellement exécutés sur une application de démonstration volontairement vulnérable.</p>
+        <p class="labStudyNote">Parcours personnel · Docker, Firefox et OWASP ZAP · 18 points de contrôle parcourus · 4 constats consignés, dont un signalement à rejouer. Chaque résultat reste limité aux routes, comptes et champs effectivement testés.</p>
+        <div class="projectTags"><em>OWASP Juice Shop</em><em>Docker</em><em>OWASP ZAP</em><em>HTTP / API REST</em><em>Contrôle d’accès</em><em>Validation serveur</em></div>
+        <div class="labGallery owaspGallery">
+          <figure><a href="assets/projects/lab-owasp-ftp.png" target="_blank" rel="noreferrer noopener"><img src="assets/projects/lab-owasp-ftp.png" alt="Capture anonymisée de l’index /ftp/ accessible sans session, noms masqués." loading="lazy" decoding="async" width="952" height="461"></a><figcaption><strong>E‑15 · Index exposé</strong>Sans connexion, /ftp/ affiche les noms de ressources. Aucun fichier n’a été ouvert ou téléchargé.</figcaption></figure>
+          <figure><a href="assets/projects/lab-owasp-avis-doublon.png" target="_blank" rel="noreferrer noopener"><img src="assets/projects/lab-owasp-avis-doublon.png" alt="Deux avis de test identiques sur le même produit, compte anonymisé." loading="lazy" decoding="async" width="777" height="720"></a><figcaption><strong>E‑13 · Avis répétés</strong>Deux avis identiques d’un compte de test apparaissent sur Berry Juice.</figcaption></figure>
+          <figure><div class="owaspCompare"><a href="assets/projects/lab-owasp-panier-a.png" target="_blank" rel="noreferrer noopener"><img src="assets/projects/lab-owasp-panier-a.png" alt="Panier du compte de test A contenant deux produits." loading="lazy" decoding="async" width="952" height="887"><span>COMPTE A · 2 ARTICLES</span></a><a href="assets/projects/lab-owasp-panier-b.png" target="_blank" rel="noreferrer noopener"><img src="assets/projects/lab-owasp-panier-b.png" alt="Panier vide du compte de test B." loading="lazy" decoding="async" width="951" height="642"><span>COMPTE B · PANIER VIDE</span></a></div><figcaption><strong>E‑05 · Isolation A/B</strong>Le panier de A n’apparaît pas dans B dans le parcours comparé.</figcaption></figure>
+          <figure><a href="assets/projects/lab-owasp-api-400.png" target="_blank" rel="noreferrer noopener"><img src="assets/projects/lab-owasp-api-400.png" alt="OWASP ZAP affiche le rejet HTTP 400 d’un numéro mobile négatif envoyé à l’API." loading="lazy" decoding="async" width="1187" height="1025"></a><figcaption><strong>E‑09 · Validation API</strong>La requête avec mobileNum = −123 reçoit HTTP 400 : ce champ est rejeté côté serveur.</figcaption></figure>
+        </div>
+        <div class="labStudyLinks"><a class="labRead" href="lab-owasp-juice-shop.html">Lire la fiche du lab et les remédiations →</a><a class="projectLink" href="https://owasp.org/www-project-juice-shop/" target="_blank" rel="noreferrer noopener">Découvrir OWASP Juice Shop ↗</a></div>
+      </article>
+</div></section>
     <section id="certifications" class="section credentials">
       <div class="sectionHead"><div><p class="eyebrow">05 · Certifications vérifiées</p><h2>Des compétences<br>vérifiables.</h2></div><a class="credlyProfile" href="https://www.credly.com/users/passi-chirac" target="_blank" rel="noreferrer">Voir mon profil Credly ↗</a></div>
       <p class="credentialsIntro">Certification CompTIA Security+, badges numériques vérifiables, sensibilisation à la sécurité et formations Orange Digital Center. Ce socle consolide mon positionnement NOC/SOC : support IT, diagnostic, systèmes, réseaux, sécurité opérationnelle, gestion des risques et réponse aux incidents.</p>

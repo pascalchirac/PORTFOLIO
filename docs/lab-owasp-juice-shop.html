@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Lab personnel OWASP Juice Shop : contrôles HTTP et API, preuves ZAP et remédiations expliqués pas à pas pour les étudiants de L1 Informatique.">
+<meta name="theme-color" content="#111612">
+<title>Lab OWASP Juice Shop — Sécurité web expliquée | EPEY Pascal Chirac</title>
+<link rel="canonical" href="https://pascalchirac.github.io/PORTFOLIO/lab-owasp-juice-shop.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="OWASP Juice Shop : observer, prouver, remédier">
+<meta property="og:description" content="Un laboratoire local de sécurité web, illustré par des captures anonymisées et des explications accessibles aux débutants.">
+<meta property="og:url" content="https://pascalchirac.github.io/PORTFOLIO/lab-owasp-juice-shop.html">
+<meta property="og:image" content="https://pascalchirac.github.io/PORTFOLIO/assets/projects/lab-owasp-ftp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/epey-pascal-chirac.jpeg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111612;--paper:#f2f0e9;--lime:#c8ff3d;--muted:#535b52;--line:#c9c8c0;--soft:#e5e8da}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.72 'DM Sans',Arial,sans-serif}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid #547b0a;outline-offset:4px}
+.skip{position:fixed;top:10px;left:10px;z-index:50;padding:9px 14px;transform:translateY(-150%);background:var(--ink);color:#fff}.skip:focus{transform:none}
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 6vw;border-bottom:1px solid var(--line);background:rgba(242,240,233,.97);backdrop-filter:blur(10px)}.brand{font:700 14px 'Manrope',Arial,sans-serif;text-decoration:none}.back{font-size:13px}
+.hero,.section{padding:66px max(6vw,22px);border-bottom:1px solid var(--line)}.hero{background:#e7e5dd}.eyebrow{margin:0 0 16px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.15em}h1,h2,h3{font-family:'Manrope',Arial,sans-serif}
+.hero h1{max-width:1000px;margin:0;font-size:clamp(42px,6.3vw,78px);font-weight:500;line-height:1.05;letter-spacing:-.05em}.hero h1 em{font-style:normal;color:#697163}.lead{max-width:850px;margin:23px 0 0;color:#424940;font-size:18px;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}.chips span{padding:7px 11px;border:1px solid #9ca397;border-radius:99px;font-size:11px;font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:0;background:var(--line);border:1px solid var(--line)}.metric{padding:18px 20px;background:var(--paper)}.metric strong{display:block;font:600 27px 'Manrope',Arial,sans-serif;letter-spacing:-.04em}.metric span{display:block;color:var(--muted);font-size:12px;line-height:1.45}
+.head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:24px}.head h2{margin:0;font-size:clamp(29px,4vw,46px);font-weight:500;line-height:1.12;letter-spacing:-.04em}.head>p{max-width:690px;margin:0;color:var(--muted);font-size:14px}.eyebrow.sub{margin-bottom:11px;color:#536148}
+.arch{margin:25px 0 0;padding:18px;border:1px solid #383e39;background:var(--ink)}.arch svg{display:block;width:100%;height:auto}.arch figcaption{margin:12px 2px 0;color:#d1d7cf;font-size:12px}.note{margin-top:18px;padding:14px 17px;border-left:4px solid #7b9b31;background:var(--soft);font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.step{padding:18px;border-top:2px solid var(--ink);background:rgba(255,255,255,.4)}.step small{color:#536148;font:700 11px 'Manrope'}.step h3{margin:11px 0 7px;font-size:18px}.step p{margin:0;color:var(--muted);font-size:13px}
+.findings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.finding{padding:20px;border:1px solid var(--line);background:rgba(255,255,255,.43)}.findingHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.finding h3{margin:0;font-size:19px;line-height:1.3}.badge{flex:none;padding:5px 8px;background:#e3e7db;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.badge.high{background:#f0dfd5}.badge.review{background:#f2e9cf}.finding p{margin:11px 0 0;color:#424940;font-size:13px}.fix{padding-top:10px;border-top:1px solid var(--line)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.gallery figure{margin:0;min-width:0}.gallery a{display:block;padding:7px;border:1px solid #333a35;background:#111612}.gallery a:hover{outline:2px solid #547b0a;outline-offset:3px}.gallery img{display:block;width:100%;height:320px;object-fit:contain;background:#111612}.gallery figcaption{padding:11px 1px;color:var(--muted);font-size:13px}.gallery figcaption strong{display:block;margin-bottom:4px;color:var(--ink);font:600 15px 'Manrope',Arial,sans-serif}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;background:#111612}.pair a{padding:0;border:0}.pair img{height:245px}.pair span{display:block;padding:7px 4px;color:var(--lime);font-size:10px;font-weight:700;text-align:center}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.control{padding:17px;border-left:3px solid #769328;background:var(--soft)}.control strong{font:600 15px 'Manrope'}.control p{margin:7px 0 0;color:#424940;font-size:13px}
+.glossary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.term{padding:15px;border:1px solid var(--line);background:rgba(255,255,255,.35)}.term dt{margin-bottom:6px;font:700 14px 'Manrope'}.term dd{margin:0;color:var(--muted);font-size:13px}
+.remediation{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:0;padding:0;list-style:none;counter-reset:item}.remediation li{counter-increment:item;position:relative;padding:15px 0 15px 40px;border-top:1px solid var(--line);font-size:13px}.remediation li:before{content:counter(item,decimal-leading-zero);position:absolute;left:0;top:16px;color:#536148;font:700 13px 'Manrope'}
+.limits{padding:21px 23px;border:1px solid #9fa69a;background:var(--soft)}.limits h3{margin:0 0 8px;font-size:19px}.limits p{margin:8px 0;color:#424940;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:21px}.button{display:inline-block;padding:11px 15px;border:1px solid var(--ink);font-size:13px;font-weight:600;text-decoration:none}.button.primary{background:var(--lime)}.button:hover{background:var(--ink);color:#fff}
+footer{display:flex;justify-content:space-between;gap:18px;padding:23px 6vw;color:#596158;font-size:11px}
+@media(max-width:850px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{grid-template-columns:1fr}.glossary{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery img{height:275px}.pair img{height:205px}}
+@media(max-width:560px){.nav{padding:14px 22px}.hero,.section{padding:49px 22px}.hero h1{font-size:42px}.lead{font-size:16px}.metrics,.steps,.findings,.gallery,.glossary,.remediation{grid-template-columns:1fr}.metric{padding:15px}.metric strong{font-size:23px}.head{display:block}.head>p{margin-top:11px}.gallery img{height:230px}.pair img{height:175px}.arch{overflow-x:auto;padding:12px}.arch svg{min-width:620px}.actions .button{width:100%;text-align:center}footer{display:block;padding:21px 22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="nav"><a class="brand" href="index.html">EPEY Pascal Chirac</a><a class="back" href="index.html#projets">← Retour aux projets</a></header>
+<main id="contenu">
+<section class="hero">
+<p class="eyebrow">LAB PERSONNEL · SÉCURITÉ WEB · 8–10 NOVEMBRE 2026</p>
+<h1>OWASP Juice Shop<br><em>observer, prouver, remédier.</em></h1>
+<p class="lead">Ce lab présente une démarche de test sur une application volontairement vulnérable. Il montre comment lire des échanges HTTP, vérifier la réponse d’une API et distinguer un constat confirmé d’une piste encore à vérifier. Les explications partent des bases pour rester accessibles à un étudiant de L1 Informatique.</p>
+<div class="chips"><span>Docker local · 127.0.0.1:3000</span><span>Firefox</span><span>OWASP ZAP en proxy</span><span>Juice Shop 20.4.0-SNAPSHOT observé</span></div>
+</section>
+<section class="section" aria-label="Synthèse du laboratoire"><div class="metrics">
+<div class="metric"><strong>18</strong><span>points de contrôle parcourus</span></div><div class="metric"><strong>4</strong><span>constats consignés, dont un signalement à rejouer</span></div><div class="metric"><strong>3</strong><span>contrôles efficaces dans les scénarios exécutés</span></div><div class="metric"><strong>0</strong><span>donnée de production utilisée</span></div>
+</div></section>
+<section class="section" id="architecture">
+<div class="head"><div><p class="eyebrow sub">01 · Architecture observée</p><h2>Suivre le trajet d’une requête.</h2></div><p>Le proxy ZAP se place entre le navigateur et l’application. Il rend visibles les échanges HTTP et permet de rejouer certaines requêtes de test.</p></div>
+<figure class="arch"><svg viewBox="0 0 1000 250" role="img" aria-labelledby="arch-title arch-desc">
+<title id="arch-title">Flux observé dans le laboratoire local</title><desc id="arch-desc">Firefox communique via le proxy local OWASP ZAP avec Juice Shop exécuté dans Docker sur le poste local.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c8ff3d"/></marker></defs>
+<rect x="18" y="34" width="260" height="164" rx="16" fill="#202720" stroke="#5a665a" stroke-width="2"/><rect x="370" y="34" width="260" height="164" rx="16" fill="#202720" stroke="#c8ff3d" stroke-width="2"/><rect x="722" y="34" width="260" height="164" rx="16" fill="#202720" stroke="#5a665a" stroke-width="2"/>
+<path d="M288 116H355" stroke="#c8ff3d" stroke-width="4" marker-end="url(#arrow)"/><path d="M640 116H707" stroke="#c8ff3d" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="148" y="83" fill="#c8ff3d" font-size="14" font-family="Arial" text-anchor="middle" font-weight="700">CLIENT WEB</text><text x="148" y="122" fill="#fff" font-size="24" font-family="Arial" text-anchor="middle" font-weight="700">Firefox</text><text x="148" y="154" fill="#cbd2ca" font-size="14" font-family="Arial" text-anchor="middle">navigation et formulaires</text>
+<text x="500" y="83" fill="#c8ff3d" font-size="14" font-family="Arial" text-anchor="middle" font-weight="700">INTERCEPTION LOCALE</text><text x="500" y="122" fill="#fff" font-size="24" font-family="Arial" text-anchor="middle" font-weight="700">OWASP ZAP</text><text x="500" y="154" fill="#cbd2ca" font-size="14" font-family="Arial" text-anchor="middle">lecture HTTP et rejeu ciblé</text>
+<text x="852" y="83" fill="#c8ff3d" font-size="14" font-family="Arial" text-anchor="middle" font-weight="700">CIBLE DU LAB</text><text x="852" y="122" fill="#fff" font-size="23" font-family="Arial" text-anchor="middle" font-weight="700">Juice Shop</text><text x="852" y="154" fill="#cbd2ca" font-size="14" font-family="Arial" text-anchor="middle">Docker · 127.0.0.1:3000</text>
+<text x="321" y="98" fill="#d2d8d0" font-size="11" font-family="Arial" text-anchor="middle">HTTP</text><text x="673" y="98" fill="#d2d8d0" font-size="11" font-family="Arial" text-anchor="middle">HTTP</text><text x="500" y="231" fill="#cbd2ca" font-size="12" font-family="Arial" text-anchor="middle">Flux observé, sans conclusion sur l’architecture interne ou la base</text>
+</svg><figcaption>Le schéma décrit le trafic visible depuis le navigateur. Le code source, la base de données et l’environnement de production n’ont pas été audités.</figcaption></figure>
+<div class="note"><strong>HTTP, en bref :</strong> le navigateur envoie une requête au serveur ; l’application retourne une réponse avec un code et, souvent, des données. ZAP aide à examiner ces deux côtés de l’échange.</div>
+</section>
+<section class="section" id="methode">
+<div class="head"><div><p class="eyebrow sub">02 · Méthode</p><h2>Un test reproductible en quatre temps.</h2></div><p>Chaque étape reste dans le périmètre autorisé, produit une preuve lisible et décrit ce qui n’a pas été vérifié.</p></div>
+<div class="steps"><article class="step"><small>ÉTAPE 01</small><h3>Cadrer</h3><p>Fixer la cible locale, les comptes de test et les exclusions avant toute manipulation.</p></article><article class="step"><small>ÉTAPE 02</small><h3>Exécuter</h3><p>Parcourir manuellement l’application dans Firefox avec des valeurs et profils fictifs.</p></article><article class="step"><small>ÉTAPE 03</small><h3>Observer</h3><p>Comparer l’affichage et, lorsque c’est nécessaire, lire la requête et la réponse dans ZAP.</p></article><article class="step"><small>ÉTAPE 04</small><h3>Qualifier</h3><p>Préciser si le résultat est confirmé, partiel, rapporté ou non concluant avant de proposer une correction.</p></article></div>
+</section>
+<section class="section" id="constats">
+<div class="head"><div><p class="eyebrow sub">03 · Résultats</p><h2>Ce que les scénarios ont montré.</h2></div><p>Les niveaux sont qualitatifs et provisoires. Ils ne constituent ni un score CVSS ni un verdict sur une application réelle.</p></div>
+<div class="findings">
+<article class="finding"><div class="findingHead"><h3>F‑01 · Index de fichiers visible</h3><span class="badge high">Priorité élevée · provisoire</span></div><p><strong>Observé :</strong> l’URL locale <code>/ftp/</code> affiche des noms de fichiers sans connexion. Leur contenu n’a pas été consulté.</p><p class="fix"><strong>Remédiation :</strong> désactiver l’indexation, retirer les artefacts internes de la racine web et vérifier les règles d’accès direct.</p></article>
+<article class="finding"><div class="findingHead"><h3>F‑02 · Champ password dans un jeton</h3><span class="badge high">Présence confirmée · nature inconnue</span></div><p><strong>Observé :</strong> un jeton de test comportait un champ nommé <code>password</code>. Sa valeur, l’algorithme et la réversibilité n’ont pas été analysés ; aucun jeton n’est publié.</p><p class="fix"><strong>Remédiation :</strong> retirer toute donnée de mot de passe du jeton, renouveler les sessions de test et imposer TLS en environnement réel.</p></article>
+<article class="finding"><div class="findingHead"><h3>F‑03 · Avis identiques acceptés</h3><span class="badge">Modéré · reproduit</span></div><p><strong>Observé :</strong> deux avis identiques du même compte de test ont été publiés pour le produit Berry Juice.</p><p class="fix"><strong>Remédiation :</strong> appliquer côté serveur une règle d’unicité compte/produit ou mettre à jour l’avis existant.</p></article>
+<article class="finding"><div class="findingHead"><h3>F‑04 · Mot de passe faible signalé</h3><span class="badge review">À rejouer · non confirmé</span></div><p><strong>Signalement :</strong> un essai antérieur rapporte qu’un secret de cinq lettres minuscules aurait été accepté. La preuve primaire n’étant plus disponible, le constat reste à rejouer.</p><p class="fix"><strong>Suite :</strong> reprendre ce scénario avec un nouveau compte de lab et ne jamais utiliser un mot de passe personnel.</p></article>
+</div>
+<div class="note"><strong>Pourquoi distinguer ces statuts ?</strong> Une capture directe, un signalement et une hypothèse n’ont pas la même force. La conclusion doit rester proportionnée à la preuve disponible.</div>
+</section>
+<section class="section" id="preuves">
+<div class="head"><div><p class="eyebrow sub">04 · Captures anonymisées</p><h2>Lire les preuves du lab.</h2></div><p>Les images sont expurgées des noms de compte et des valeurs sensibles. Cliquer une image permet de l’ouvrir en grand.</p></div>
+<div class="gallery">
+<figure><a href="assets/projects/lab-owasp-ftp.png" target="_blank" rel="noreferrer noopener"><img src="assets/projects/lab-owasp-ftp.png" alt="Index local /ftp/ avec les noms des ressources masqués." loading="lazy" decoding="async" width="952" height="461"></a><figcaption><strong>E‑15 · Index sans authentification</strong>La liste est visible sans session ; aucun fichier n’a été ouvert ni téléchargé.</figcaption></figure>
+<figure><a href="assets/projects/lab-owasp-avis-doublon.png" target="_blank" rel="noreferrer noopener"><img src="assets/projects/lab-owasp-avis-doublon.png" alt="Fiche Berry Juice affichant deux avis identiques sous un compte anonymisé." loading="lazy" decoding="async" width="777" height="720"></a><figcaption><strong>E‑13 · Intégrité des avis</strong>La capture documente deux avis identiques ; elle ne concerne pas les commandes ou paiements.</figcaption></figure>
+<figure><div class="pair"><a href="assets/projects/lab-owasp-panier-a.png" target="_blank" rel="noreferrer noopener"><img src="assets/projects/lab-owasp-panier-a.png" alt="Panier du compte de test A contenant deux produits." loading="lazy" decoding="async" width="952" height="887"><span>COMPTE A</span></a><a href="assets/projects/lab-owasp-panier-b.png" target="_blank" rel="noreferrer noopener"><img src="assets/projects/lab-owasp-panier-b.png" alt="Panier du compte de test B vide." loading="lazy" decoding="async" width="951" height="642"><span>COMPTE B</span></a></div><figcaption><strong>E‑05 · Comparaison de sessions</strong>Le panier de A n’est pas affiché pour B dans ce parcours ; d’autres données n’ont pas été comparées.</figcaption></figure>
+<figure><a href="assets/projects/lab-owasp-admin-403.png" target="_blank" rel="noreferrer noopener"><img src="assets/projects/lab-owasp-admin-403.png" alt="Un compte client reçoit un refus 403 sur la page d’administration." loading="lazy" decoding="async" width="937" height="972"></a><figcaption><strong>E‑06 · Refus d’accès</strong>La route d’administration testée renvoie 403 au client ; les autres API ne sont pas couvertes.</figcaption></figure>
+<figure><a href="assets/projects/lab-owasp-api-400.png" target="_blank" rel="noreferrer noopener"><img src="assets/projects/lab-owasp-api-400.png" alt="OWASP ZAP montre un numéro mobile négatif rejeté par la réponse HTTP 400." loading="lazy" decoding="async" width="1187" height="1025"></a><figcaption><strong>E‑09 · Validation de l’API</strong>Le serveur rejette mobileNum = −123 par HTTP 400 pour ce champ et cette requête précise.</figcaption></figure>
+</div>
+<div class="note"><strong>Preuve du jeton :</strong> aucune capture réseau brute n’est publiée, car un jeton ou un cookie peut donner accès à une session. Le constat F‑02 s’appuie sur une note expurgée ; la valeur du jeton est exclue du portfolio.</div>
+</section>
+<section class="section" id="controles">
+<div class="head"><div><p class="eyebrow sub">05 · Contrôles efficaces</p><h2>Un résultat positif a aussi ses limites.</h2></div><p>Un scénario qui fonctionne permet d’identifier une mesure utile ; il ne valide pas automatiquement l’ensemble du produit.</p></div>
+<div class="controls"><article class="control"><strong>Isolation panier · C‑04</strong><p>Le panier de A reste séparé de B dans les sessions comparées ; les autres données du compte ne sont pas couvertes.</p></article><article class="control"><strong>Contrôle d’accès · C‑05</strong><p>Un compte client reçoit HTTP 403 sur la route d’administration testée, sans conclure sur toutes les routes.</p></article><article class="control"><strong>Validation serveur · C‑08</strong><p>L’API rejette la valeur négative en HTTP 400 dans le cas exécuté ; les autres champs demandent leurs propres tests.</p></article></div>
+</section>
+<section class="section" id="vocabulaire">
+<div class="head"><div><p class="eyebrow sub">06 · Vocabulaire L1 Informatique</p><h2>Les termes du lab, simplement.</h2></div><p>Quelques repères pour comprendre les captures sans connaissance préalable en sécurité web.</p></div>
+<dl class="glossary">
+<div class="term"><dt>Application web</dt><dd>Logiciel utilisé dans un navigateur. Le navigateur affiche l’interface et échange avec un serveur.</dd></div>
+<div class="term"><dt>API</dt><dd>Interface par laquelle un programme demande ou transmet des données au serveur, souvent en JSON.</dd></div>
+<div class="term"><dt>Proxy HTTP</dt><dd>Intermédiaire qui rend visibles les requêtes et réponses échangées entre navigateur et serveur.</dd></div>
+<div class="term"><dt>Jeton de session</dt><dd>Valeur utilisée par l’application pour reconnaître une session connectée. Elle doit être protégée comme un secret.</dd></div>
+<div class="term"><dt>HTTP 400</dt><dd>Le serveur refuse une requête dont une donnée est invalide dans le contexte testé.</dd></div>
+<div class="term"><dt>HTTP 403</dt><dd>Le serveur comprend la requête, mais refuse l’accès à la ressource pour le compte utilisé.</dd></div>
+<div class="term"><dt>Index de répertoire</dt><dd>Page qui liste le contenu d’un dossier quand la configuration du serveur l’autorise.</dd></div>
+<div class="term"><dt>Validation serveur</dt><dd>Contrôle des données par l’application côté serveur, même si le formulaire du navigateur est contourné.</dd></div>
+<div class="term"><dt>Remédiation</dt><dd>Correction ou mesure de réduction du risque proposée après l’analyse d’un constat.</dd></div>
+</dl>
+</section>
+<section class="section" id="remediation">
+<div class="head"><div><p class="eyebrow sub">07 · Plan de remédiation</p><h2>Corriger, puis rejouer.</h2></div><p>Après correction, reprendre le même parcours avec des comptes de test et conserver des preuves expurgées.</p></div>
+<ol class="remediation">
+<li><strong>Désactiver l’index :</strong> examiner les fichiers réellement publiés et vérifier que /ftp/ ne fournit plus de liste.</li>
+<li><strong>Réduire les données du jeton :</strong> conserver les seuls attributs nécessaires, renouveler les sessions de test et utiliser TLS en production.</li>
+<li><strong>Prévenir les avis en double :</strong> faire appliquer la règle d’unicité côté serveur ou mettre à jour l’avis existant.</li>
+<li><strong>Revalider la politique de mot de passe :</strong> rejouer le signalement et examiner séparément les limites de tentatives.</li>
+<li><strong>Ajouter des tests de régression :</strong> garder les cas reproductibles et comparer les réponses avant/après changement.</li>
+<li><strong>Expurger les captures :</strong> retirer jetons, cookies, en-têtes Authorization, adresses e-mail et identifiants.</li>
+</ol>
+</section>
+<section class="section" id="limites">
+<div class="limits">
+<h3>Portée, limites et sécurité</h3>
+<p>La cible était Juice Shop exécuté dans Docker sur 127.0.0.1:3000. Les tests étaient manuels : pas de revue de code, de test de charge, d’analyse de base de données ou d’examen d’une configuration de production. Aucune donnée métier réelle n’a été utilisée.</p>
+<p>Les niveaux de risque sont qualitatifs et provisoires. Les catégories du OWASP Top 10 2021 ont servi de repères de classement ; aucune conformité exhaustive ni certification n’est revendiquée.</p>
+<p><strong>Note d’environnement :</strong> les journaux de démarrage signalaient un contrôle de connectivité sortante automatiquement déclenché par l’application. Il ne s’agissait pas d’un test volontaire vers une cible externe. Pour garantir une isolation réseau complète lors d’une prochaine session, la sortie du conteneur doit être bloquée ou contrôlée puis le fonctionnement local revalidé.</p>
+<p><strong>Périmètre d’usage :</strong> n’exécuter ces scénarios que sur une instance possédée ou couverte par une autorisation explicite.</p>
+</div>
+<div class="actions"><a class="button primary" href="index.html#projets">Retour à la section Projets ↗</a><a class="button" href="#architecture">Revoir le flux technique ↑</a></div>
+</section>
+</main>
+<footer><span>EPEY Pascal Chirac · Lab personnel de sécurité web</span><span>Captures anonymisées · Périmètre local</span></footer>
+</body>
+</html>
